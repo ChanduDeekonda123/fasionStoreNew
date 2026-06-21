@@ -1,0 +1,9 @@
+<div class="userContainer">
+    <h2 class="title">WorkFlow Master List</h2>
+        <button class="createBtn" (click)="addWorkFlow()">Add WorkFlow</button>
+</div>
+<div class="adminTable">
+    <app-common-table [rows]="tableData()" (emitAction)="handleAction($event)"
+    [actionbtns]="actionbtns()" [columns]="adminColumns()" mode="adminMasterList"
+    (tabChange)="onTabChange($event)" [recordCounts]="recordCounts" [currentTab]="currentTab()"></app-common-table>
+</div>

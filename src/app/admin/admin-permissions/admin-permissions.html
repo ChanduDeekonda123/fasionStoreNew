@@ -1,0 +1,66 @@
+<div class="userContainer">
+    <h2 class="title">Admin Permissions</h2>
+    <button class="createBtn" (click)="logOut()">LogOut</button>
+</div>
+<!-- <div class="adminPermission"> -->
+    <app-common-table [rows]="userData()" [columns]="myColumns()" mode="admin" (rowDbClick)="openPopUp($event)"
+        (adminToggleClick)="adminPopUp($event)" (multiAdd)="addMultiPermissions($event)">
+    </app-common-table>
+<!-- </div> -->
+@if(showStatusPop()){
+<div class="popup-overlay">
+    <div class="popup">
+        <div class="check-row" (click)="onClick($event,'readonly')">
+            <input type="checkbox" [disabled]="isReadonly()" [checked]="selectedUser().readonly">
+            <label>Readonly</label>
+        </div>
+        <div class="check-row" (click)="onClick($event,'canSave')">
+            <input type="checkbox" [disabled]="isSave()" [checked]="selectedUser().canSave">
+            <label>Save</label>
+        </div>
+        <div class="check-row" (click)="onClick($event,'edit')">
+            <input type="checkbox" [disabled]="isEdit()" [checked]="selectedUser().edit">
+            <label>Edit</label>
+        </div>
+        <div class="check-row" (click)="onClick($event,'canDelete')">
+            <input type="checkbox" [disabled]="isDelete()" [checked]="selectedUser().canDelete">
+            <label>Delete</label>
+        </div>
+        <div class="check-row" (click)="onClick($event,'approval')">
+            <input type="checkbox" [disabled]="isApproval()" [checked]="selectedUser().approval">
+            <label>Approval</label>
+        </div>
+        <div class="popup-action">
+            <button (click)="cancelStatusChange()">Cancel</button>
+            <button (click)="updateUserAccesss()">Update</button>
+        </div>
+    </div>
+</div>
+}
+<div *ngIf="history.length > 0" class="history-list">
+    <div *ngFor="let item of history(); let i = index">
+        <p><b>History #{{ i + 1 }}</b></p>
+        <p><b>Date:</b> {{ item.timestamp | date:'medium' }}</p>
+        <p><b>Updated By:</b> {{ item.updatedBy }}</p>
+        <p>
+            <b>Previous:</b>
+            Readonly: {{ item.previousPermissions?.readonly }},
+            Approval: {{ item.previousPermissions?.approval }},
+            Edit: {{ item.previousPermissions?.edit }},
+            Save: {{ item.previousPermissions?.canSave }},
+            Delete: {{ item.previousPermissions?.canDelete }}
+        </p>
+        <p *ngIf="item.previousPermissions">
+            <b>New Permissions:</b>
+            Readonly: {{ item.newPermissions?.readonly }},
+            Approval: {{ item.newPermissions?.approval }},
+            Edit: {{ item.newPermissions?.edit }},
+            Save: {{ item.newPermissions?.canSave }},
+            Delete: {{ item.newPermissions?.canDelete }}
+        </p>
+        <hr>
+    </div>
+</div>
+@if (isLoading()) {
+<app-spinner></app-spinner>
+}

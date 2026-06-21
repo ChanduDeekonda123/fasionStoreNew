@@ -1,1 +1,798 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+@theme {
+  --color-primary: #13537b;
+  --color-second: #91bdd9;
+  --color-error: rgb(225, 140, 140);
+  --color-error2: rgb(244, 74, 74);
+  --color-text: #7c7b7b;
+}
+
+body {
+  font-family: 'Inter', sans-serif !important;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+}
+.overLay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #565555;
+  opacity: 0.8;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  position: fixed;
+  z-index: 3;
+}
+thead th {
+  position: relative; /* required for pseudo-element */
+}
+
+thead th::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px; /* thickness of the right border */
+  height: 100%;
+  background-color: #d9dbdc; /* Tailwind gray-300 */
+  pointer-events: none; /* allows clicking through */
+}
+.error {
+  color: rgb(244, 74, 74);
+  font-size: 10px;
+  margin-top: 0px;
+}
+.error-msg {
+  height: 0px;
+}
+.generalBtns {
+  grid-column: span 3;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+.generalBtns button {
+  padding: 10px 22px;
+  background: #91bdd9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.generalBtns button:hover {
+  background: #13537b;
+}
+button:disabled {
+  background-color: #94abbe;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mainHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.mainHeader h3 {
+  font-size: 30px;
+  color: #3b3d3f;
+  padding: 10px 0px 15px 0px;
+  margin: 0px;
+}
+.container {
+  margin: 10px 0px 60px 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* margin-bottom: 30px; */
+}
+.tableContainer {
+  margin: 120px 0px 0px 30px;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center;
+  align-items: center; */
+  width: 100%;
+}
+.dropDowns {
+  display: flex;
+  flex-direction: row;
+  margin: 10px;
+  gap: 20px;
+}
+.forms {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 40px;
+}
+.isDefault {
+  display: flex;
+}
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.formFields label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+.formFields input {
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-size: 15px;
+  padding: 0px 10px 0px 10px;
+  width: 240px;
+  height: 38px;
+}
+.formFields select {
+  padding: 7px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 258px;
+  height: 38px;
+}
+.optionEdit {
+  padding: 7px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.backgroundBlur {
+  background: rgb(205, 204, 204);
+  cursor: not-allowed;
+}
+.paymentRating:disabled {
+  background: rgb(205, 204, 204);
+  cursor: not-allowed;
+}
+/* .basicBtns {
+  grid-column: span 3;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  margin-top: 20px;
+} */
+.generalBtns .back-btn {
+  position: absolute;
+  left: 440px;
+  padding: 0;
+  background: none;
+  color: black !important;
+  background: none !important;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 30px;
+}
+
+.remarks-text {
+  white-space: normal;
+  word-wrap: break-word;
+  width: 80%;
+  line-height: 1.5;
+  text-indent: 0;
+  padding-left: 85px;
+  text-indent: -85px;
+}
+.saveDetails {
+  margin-left: 30px;
+  width: 500px;
+  max-height: 370px;
+  overflow-y: auto;
+}
+.remarks-text strong {
+  margin-right: 10px;
+}
+
+.formFields input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  transform: scale(1.3);
+  cursor: pointer;
+}
+.formFields span {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.FormContainer {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f2f5;
+}
+.isActiveField {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+.toggle {
+  width: 20px;
+  height: 19px;
+}
+.isActiveField label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #6d6c6c;
+  font-weight: 600;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  /* height: 60px; */
+  /* margin-top: 6px; */
+}
+.textarea {
+  width: 100%;
+}
+.loginForms {
+  width: 20%;
+  background: #ffff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+.loginForms h1 {
+  font-size: 30px;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 20px;
+}
+.formField {
+  display: flex;
+  flex-direction: column;
+  /* padding-bottom: 30px; */
+  margin-top: 30px;
+}
+.formField label {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+.formField input {
+  padding: 10px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+.loginBtn {
+  width: 100%;
+  background: #13537b;
+  border: none;
+  padding: 10px;
+  margin-top: 50px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #ffff;
+  font-size: 15px;
+}
+
+.addBtn {
+  position: absolute;
+  left: 600px;
+  top: 450px;
+  /* margin-top: 20px; */
+}
+.addBtn button {
+  padding: 10px 22px;
+  background: #13537b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.userContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 60px;
+}
+.title {
+  position: absolute;
+  /* left: 50%; */
+  /* transform: translateX(-50%); */
+  margin: -15px;
+}
+.createBtn {
+  margin-left: auto;
+  padding: 8px 14px;
+  background: #13537b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+.drawer-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: 100%;
+  background: white;
+  padding: 40px;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease;
+}
+.drawer-content .topHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.topHeader h3 {
+  margin: 10px;
+}
+@keyframes slideIn {
+  from {
+    right: -400px;
+  }
+  to {
+    right: 0;
+  }
+}
+
+.closeBtn {
+  /* position: absolute;
+  top: 10px;
+  left: 10px; */
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+.addItems {
+  display: flex;
+  gap: 20px;
+  margin-left: 0px;
+  margin-top: 50px;
+}
+.addItems button {
+  padding: 10px 22px;
+  background: #13537b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.header {
+  display: flex;
+  align-items: center;
+}
+.header h2 {
+  margin-left: 20px;
+}
+.header-actions {
+  position: absolute;
+  right: 30px;
+}
+.edit-btn {
+  padding: 6px 14px;
+  background: #13537b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.FinalContainer {
+  margin-top: 30px;
+  display: flex;
+  width: 70%;
+  margin-left: 40px;
+  /* justify-content: center;
+  align-items: center; */
+}
+.finalForm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.formReason {
+  display: flex;
+  flex-direction: column;
+  /* gap: 5px; */
+  height: 65px;
+}
+.formReason label {
+  margin: 0px 0px 11px 0px;
+  font-size: 14px;
+  color: #6d6c6c;
+  font-weight: 600;
+  /* margin-top: 11px; */
+}
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.formFields label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #6d6c6c;
+  font-weight: 600;
+}
+.formFields p {
+  padding: 1px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+.confirmFields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.confirmFields label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #6d6c6c;
+  /* font-weight: 600; */
+}
+.confirmFields p {
+  padding: 1px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.divder {
+  border: none;
+  border-top: 1px soild #d0d7e2;
+  margin: 1px 0px;
+}
+
+.customer {
+  padding: 10px 0px 0px 20px;
+  margin-bottom: 0px;
+}
+.customer h3 {
+  color: #7c7b7b;
+  font-size: 18px;
+  padding: 10px;
+  margin: 0px;
+}
+.customer span {
+  /* color: #333; */
+  font-size: 20px;
+}
+.customer-list {
+  cursor: pointer;
+  color: #7c7b7b;
+}
+.editAdd {
+  color: #262323;
+}
+.logout {
+  padding-left: 5px;
+}
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup {
+  background: #ffffff;
+  width: 420px;
+  max-width: 90%;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease-out;
+}
+
+.popup h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.popup textarea {
+  width: 96%;
+  min-height: 90px;
+  padding: 8px;
+  resize: none;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+.popup-action button {
+  padding: 8px 14px;
+  background: #13537b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.popup-action {
+  gap: 20px;
+}
+.popup-action {
+  display: flex;
+  @keyframes popIn {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+.tab.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.rightButtons {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toggleBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggleBox button {
+  width: 70px;
+  padding: 6px;
+}
+
+.toggleBox button.active {
+  background-color: #007bff;
+  color: #fff;
+}
+.check-row input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  transform: scale(1.3);
+  cursor: pointer;
+  margin-right: 10px;
+}
+.check-row label {
+  cursor: pointer;
+}
+.history-list {
+  margin-left: 80px;
+}
+.scrollWrapperTable {
+  width: 100%;
+  white-space: nowrap;
+  border: 2px solid #ccc;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: auto;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+.permissionDetailTable {
+  border-collapse: collapse;
+  width: 100%;
+}
+.permissionDetailTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  background: #13537b;
+  cursor: pointer;
+  height: 30px;
+  color: white;
+  border-bottom: 2px solid #ccc;
+}
+.permissionDetailTable th,
+.permissionDetailTable td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.headerField {
+  height: 10px;
+}
+/* .permissionDetailTable tbody tr{
+  height: 50px;
+} */
+.statusField {
+  display: flex;
+  gap: 40px;
+  margin-top: 50px;
+}
+.statusItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.colorBox {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-bottom: 25px;
+}
+.statusText {
+  margin: 0;
+  font-size: 14px;
+}
+.remarksImage {
+  cursor: pointer;
+}
+.adminPermission {
+  margin-left: 30px;
+}
+.adminTable {
+  margin-left: 30px;
+}
+.select-like {
+  width: 100%;
+  padding-right: 35px;
+  /* color: black; */
+  cursor: pointer;
+  background-color: white;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+.md-drppicker .btn.btn-default {
+  color: #000;
+  background-color: #dcdcdc;
+  margin: 5px;
+}
+.md-drppicker .clear svg {
+  color: #eb3232;
+  fill: currentColor;
+  display: none;
+}
+@media (max-width: 480px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  .forms {
+    width: auto;
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .generalBtns {
+    grid-column: span 1;
+    flex-direction: column;
+    width: 100%;
+  }
+  .basicBtns {
+    grid-column: span 1;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .saveDetails {
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .forms {
+    width: auto;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .generalBtns {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .basicBtns {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .saveDetails {
+    width: 90%;
+  }
+}
+@media (min-width: 769px) {
+  .forms {
+    grid-template-columns: repeat(3, 1fr);
+    width: auto;
+  }
+
+  .basicBtns {
+    grid-column: span 3;
+  }
+
+  .generalBtns {
+    grid-column: span 3;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.top-header {
+  @apply flex flex-col gap-3 items-center sm:flex-row sm:justify-between sm:items-center w-full px-8 pt-4;
+  h2{
+    @apply text-lg sm:text-xl text-black font-normal;
+  }
+  button {
+    @apply px-2 py-1 text-[10px] sm:text-xs lg:text-sm bg-primary text-white shadow rounded-md sm:px-4 lg:px-8 sm:py-2 cursor-pointer;
+  }
+}

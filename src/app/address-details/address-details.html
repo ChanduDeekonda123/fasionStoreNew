@@ -1,0 +1,156 @@
+<app-common-buttons [newCustomer]="true" [mode]="mode"></app-common-buttons>
+<div class="flex text-center justify-center text-base lg:text-4xl md:text-3xl sm:text-xl">
+    <h3>Address Form</h3>
+</div>
+<app-common-table [columns]="addressColumns()" mode="address" [rows]="tableData()" (rowDbClick)="editAddress($event)"
+    (onAdd)="openForm()"></app-common-table>
+<app-common-buttons [disableSave]="tableData.length === 0" [newCustomer]="false" [showBack]="true"
+    [disableNext]="!isSaved" [commonBtns]="true" (action)="handleAction($event)"></app-common-buttons>
+@if(openAddressForm()){
+<div class="fixed inset-0 bg-black/40 flex justify-end z-50">
+    <div
+        class="h-full w-full sm:w-[80%] md:w-full lg:w-[60%] bg-white p-10 shadow-xl flex flex-col animate-slideIn">
+        <button class="bg-none border-none text-lg cursor-pointer mb-4 self-center sm:self-center md:self-start"
+            (click)="closeForm()">✕</button>
+        <div class="w-full max-h-screen overflow-y-auto lg:overflow-visible">
+            <form [formGroup]="addressForm" class="grid grid-cols-1 m-4 overflow-auto gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="flex flex-col gap-1">
+                    <label>Address Type*</label>
+                    <select class="border border-gray-400 rounded px-2 py-2" formControlName="addressType">
+                        <option value="" disabled>Select</option>
+                        @for(type of addressType();track type.value){
+                        <option value="{{type.value}}">{{type.value}}</option>
+                        }
+                    </select>
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('addressType')?.touched &&
+                        addressForm.get('addressType')?.errors?.['required']){
+                        <p>Address Type is Required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>Business Partner*</label>
+                    <input class="border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="businessParther" maxlength="50" (blur)="trimInput('businessParther')"
+                        (keydown.enter)="focusNext(addressA)">
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('businessParther')?.touched &&
+                        addressForm.get('businessParther')?.errors?.['required']){
+                        <p>Business Partner is Required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>Address A*</label>
+                    <input #addressA class="border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="addressA" (blur)="trimInput('addressA')"
+                        (keydown.enter)="focusNext(addressB)">
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('addressA')?.touched &&
+                        addressForm.get('addressA')?.errors?.['required']){
+                        <p>Address A is Required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>Address B*</label>
+                    <input #addressB class="border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="addressB" (blur)="trimInput('addressB')"
+                        (keydown.enter)="focusNext(landmark)">
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('addressB')?.touched &&
+                        addressForm.get('addressB')?.errors?.['required']){
+                        <p>Address B is Required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>Landmark*</label>
+                    <input #landmark class="border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="landmark" (keydown.enter)="focusNext(city)">
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('landmark')?.touched &&
+                        addressForm.get('landmark')?.errors?.['required']){
+                        <p>Landmark is Required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>City*</label>
+                    <input #city class="border border-gray-400 rounded px-2 py-2" type="text" formControlName="city"
+                        (keydown.enter)="focus('save',$event)" (blur)="trimInput('city');autoFillDetails()"
+                        (keyup)="autoFillDetails()">
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('city')?.touched &&
+                        addressForm.get('city')?.hasError('required')){
+                        <p>City is required</p>
+                        }
+                        @else if(cityError()){
+                        <p>Please enter a valid city name</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>State*</label>
+                    <input class="bg-gray-100 border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="state" readonly>
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('state')?.touched &&
+                        addressForm.get('state')?.invalid){
+                        <p>State is required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>Country*</label>
+                    <input class="bg-gray-100 border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="country" readonly>
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('country')?.touched &&
+                        addressForm.get('country')?.invalid){
+                        <p>Country is required</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label>Pin Code*</label>
+                    <input class="bg-gray-100 border border-gray-400 rounded px-2 py-2" type="text"
+                        formControlName="pincode" readonly>
+                    <div class="text-red-500 text-xs h-0">
+                        @if(addressForm.get('pincode')?.touched &&
+                        addressForm.get('pincode')?.errors?.['required']){
+                        <p>Pin Code is required</p>
+                        }
+                        @else if(addressForm.get('pincode')?.errors?.['pattern']){
+                        <p>Pincode must be exactly 6 digits</p>
+                        }
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>Status*</label>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" class="toggle" formControlName="status">
+                        <span>{{addressForm.get('status')?.value ? 'Active' : 'Inactive'}}</span>
+                    </div>
+                </div>
+                <div class="flex items-center m-4 gap-2 mt-6">
+                    <input type="checkbox" class="toggle" formControlName="isDefault">
+                    <span>Default</span>
+                </div>
+            </form>
+            <div class="flex gap-5 mt-12">
+                <button class="px-6 py-2 bg-primary text-white rounded cursor-pointer" (click)="addItem()">
+                    {{ isEditMode() ? 'Update' : 'Add'}}
+                </button>
+                <button class="px-6 py-2 bg-primary text-white rounded cursor-pointer" (click)="clearForm()">
+                    Clear
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+}
+@if(isLoading()){
+<app-spinner></app-spinner>
+}

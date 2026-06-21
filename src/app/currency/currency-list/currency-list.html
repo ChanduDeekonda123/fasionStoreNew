@@ -1,0 +1,5 @@
+<div class="top-header">
+    <h2>Currency List</h2>
+    <button (click)="addCurrency()">Add Currency</button>
+</div>
+<app-common-table mode="commonMaster" [commonUserList]="true" [currentTab]="currentTab()" [columns]="currencyListColumns()" ></app-common-table>

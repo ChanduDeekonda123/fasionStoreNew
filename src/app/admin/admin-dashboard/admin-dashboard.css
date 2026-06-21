@@ -1,0 +1,47 @@
+.adminDrawer {
+  position: fixed;
+  top: 10%;
+  left: -60px;
+  width: auto;
+  bottom: 10%;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 10px;
+  background: #e3e3e6;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+.adminDrawer.open {
+  left: 0;
+}
+.adminDrawer-content {
+  padding: 20px;
+  margin-top: 100px;
+}
+.arrowBtn {
+  position: absolute;
+  right: -30px;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 60px;
+  background: #333;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  font-size: 22px;
+}
+.sideImg{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.sideImg img{
+    cursor: pointer;
+}
+.mat-icon{
+  cursor: pointer;
+}

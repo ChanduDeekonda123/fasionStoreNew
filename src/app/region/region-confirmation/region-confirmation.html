@@ -1,0 +1,15 @@
+<div class="customer">
+    <h3><span class="customerList" (click)="openRegionList()">Region List </span> / <span class="editAdd">{{mode === 'view' ? 'View Region' : 'Edit Region'}}</span></h3>
+</div>
+<div class="px-4 mt-4">
+    <div class="flex justify-between center px-4 pb-2">
+        <h2 class="text-base">Region Form</h2>
+        <button class="px-4 p-1 cursor-pointer bg-primary text-white shadow rounded-md" (click)="navigateTo()">
+            Edit
+        </button>
+    </div>
+    <hr class="border border-gray-300 mb-3 mt-0">
+        <app-common-table [rows]="tableDataConfirmation" mode="confirm" [columns]="regionColumns()"></app-common-table>
+    <hr class="border border-gray-300 mb-3 mt-0">
+    <app-common-buttons [approvel]="true" [showBack]="true"></app-common-buttons>
+</div>

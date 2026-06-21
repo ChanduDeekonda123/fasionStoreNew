@@ -1,0 +1,122 @@
+<app-common-buttons [newCustomer]="true" [mode]="mode"></app-common-buttons>
+<div class="flex items-center justify-center text-base lg:text-4xl md:text-3xl sm:text-xl font-medium">
+    <h3>General Form</h3>
+</div>
+<div class="flex items-center justify-center mt-6 px-4">
+    <form [formGroup]="generalForm" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 w-full max-w-3xl" (keydown.enter)="$event.preventDefault()">
+        <div class="flex flex-col gap-2">
+            <label>Business Partner*</label>
+            <input class="border border-gray-300 p-2 rounded-sm w-full" type="text" #businessPartnerInput formControlName="businessPartner"
+                (blur)="getSequenceCode();trimInput('businessPartner')" (keydown.enter)="focusNext(actualPartnerInput)"
+                maxlength="50">
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('businessPartner')?.touched && generalForm.get('businessPartner')?.invalid){
+                <p class="error">Business Partner is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Business Partner Code*</label>
+            <input class="border border-gray-300 p-2 rounded-sm bg-gray-200 cursor-not-allowed" type="text"  formControlName="businessPartnerCode" readonly>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Actual partner*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #actualPartnerInput formControlName="actualPartner" (blur)="trimInput('actualPartner')"
+                (keydown.enter)="focusNext(city)" maxlength="50">
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('actualPartner')?.touched && generalForm.get('actualPartner')?.invalid){
+                <p class="error">Actual Partner is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>City*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #city formControlName="city" (blur)="trimInput('city');autoFillDetails()"
+                (keydown.enter)="focusNext(pincode)">
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('city')?.touched && generalForm.get('city')?.hasError('required')){
+                <p class="error">City is required</p>
+                }
+                @else if(cityError()){
+                <p class="error">Please enter a vaild city name</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>State*</label>
+            <input class="border border-gray-300 p-2 rounded-sm bg-gray-200 cursor-not-allowed" type="text"  formControlName="state" readonly>
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('state')?.touched && generalForm.get('state')?.invalid){
+                <p class="error">State is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Country*</label>
+            <input class="border border-gray-300 p-2 rounded-sm bg-gray-200 cursor-not-allowed" type="text" formControlName="country" readonly>
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('country')?.touched && generalForm.get('country')?.invalid){
+                <p class="error">Country is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Pin code*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #pincode formControlName="pincode" maxlength="6" (input)="limitNumber($event)"
+                (keydown.enter)="focusNext(website)">
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('pincode')?.touched && generalForm.get('pincode')?.errors?.['required']){
+                <p class="error">Pin Code is required</p>
+                }
+                @else if(generalForm.get('pincode')?.errors?.['pattern']){
+                <p class="error">Pincode must be exactly 6 digits</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Currency*</label>
+            <input class="border border-gray-300 p-2 rounded-sm bg-gray-200 cursor-not-allowed" type="text" formControlName="currency" readonly maxlength="50">
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('currency')?.touched && generalForm.get('currency')?.invalid){
+                <p class="error">Currency is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Website*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #website formControlName="website" (blur)="trimInput('website')"
+                (keydown.enter)="focus('save', $event)" maxlength="50">
+            <div class="text-red-500 text-xs h-0">
+                @if(generalForm.get('website')?.touched && generalForm.get('website')?.invalid){
+                <p class="error">Website is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Status*</label>
+            <div class="checkbox-row">
+                <input type="checkbox" class="h-4 w-4" formControlName="status">
+                <span class="px-2">{{generalForm.get('status')?.value ? 'Active' : 'Inactive'}}</span>
+            </div>
+        </div>
+        <div class="formReason">
+            @if (isStatusChanged) {
+            <label>Reason*</label>
+            <textarea name="reason" id="reason" cols="20" rows="2" formControlName="reason"
+                placeholder="Please provide reason">
+    </textarea>
+            }
+        </div>
+        <div class="flex flex-col gap-2">
+            @if (showInactiveDate) {
+            <label>Inactive Date*</label>
+            <input type="date" formControlName="inActiveDate" [min]="minInactiveDate">
+            }
+        </div>
+    </form>
+</div>
+<app-common-buttons [disableSave]="generalForm.invalid" [commonBtns]="true" [newCustomer]="false"
+    [disableNext]="!isSaved" (action)="handleAction($event)"></app-common-buttons>
+@if(isLoading()){
+<app-spinner></app-spinner>
+}

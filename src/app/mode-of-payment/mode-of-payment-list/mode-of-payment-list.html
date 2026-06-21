@@ -1,0 +1,5 @@
+<div class="top-header">
+    <h2>Mode of payment</h2>
+    <button (click)="addModeOfPayment()">Add Mode of payment</button>
+</div>
+<app-common-table mode="commonMaster" [commonUserList]="true" [columns]="currencyListColumns()" [currentTab]="currentTab()"></app-common-table>

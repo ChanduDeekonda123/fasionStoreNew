@@ -1,0 +1,5 @@
+<div class="top-header">
+    <h2>Region List</h2>
+    <button (click)="addRegion()">Add Region</button>
+</div>
+<app-common-table [columns]="regionListColumns()"  mode="commonMaster" [currentTab]="currentTab()"  [commonUserList]="true"></app-common-table>

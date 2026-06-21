@@ -1,0 +1,117 @@
+<app-common-buttons [mode]="mode" [newCustomer]="true"></app-common-buttons>
+<div class="flex items-center justify-center text-base lg:text-4xl md:text-3xl sm:text-xl font-medium">
+    <h3>Basic Form</h3>
+</div>
+<div class="flex items-center justify-center mt-6 px-4">
+    <form [formGroup]="basicForm" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 w-full max-w-3xl" (keydown.enter)="$event.preventDefault()">
+        <div class="flex flex-col gap-2 ">
+            <label>Store Name*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #storeName formControlName="storeName"  (blur)="trimInput('storeName')"
+                (keydown.enter)="focusNext(gstNumber)" maxlength="150">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('storeName')?.touched && basicForm.get('storeName')?.invalid){
+                <p class="error">Store Name is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>GST Number*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #gstNumber (keydown.enter)="focusNext(brandName)" maxlength="15"
+                (input)="textConvert('gstNumber')" formControlName="gstNumber">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('gstNumber')?.touched && basicForm.get('gstNumber')?.errors?.['required']) {
+                <p class="error">GST Number is required</p>
+                }
+                @if(basicForm.get('gstNumber')?.errors?.['pattern']) {
+                <p class="error">Enter a valid GST Number</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Brand Name*</label>
+            <input class="border border-gray-300 p-2 rounded-sm " type="text" #brandName formControlName="brandName" (keydown.enter)="focusNext(salesRating)"
+                maxlength="150" (blur)="trimInput('brandName')">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('brandName')?.touched && basicForm.get('brandName')?.invalid){
+                <p class="error">Brand Name is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Sales Rating (0–10)*</label>
+            <input class="border border-gray-300 p-2 rounded-sm " type="text" #salesRating formControlName="salesRating" maxlength="4"
+                (keydown.enter)="focusNext(paymentRating)" (blur)="trimInput('salesRating')"
+                (input)="ratingLimit($event ,'salesRating')">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('salesRating')?.touched && basicForm.get('salesRating')?.invalid){
+                <p class="error">Sales Rating is required</p>
+                }
+                @else if(basicForm.get('salesRating')?.touched && basicForm.get('salesRating')?.errors?.['min'] ||
+                basicForm.get('salesRating')?.errors?.['max']){
+                <p class="error">Enter rating between 0 to 10.</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Payment Rating (0-10)
+                @if(basicForm.get('paymentRating')?.enabled){
+                    *
+                }</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text"  #paymentRating formControlName="paymentRating" maxlength="4"
+                (input)="ratingLimit($event, 'paymentRating')" (keydown.enter)="focusNext(transitDays)">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('paymentRating')?.touched && basicForm.get('paymentRating')?.invalid){
+                <p class="error">Payment Rating is required</p>
+                }
+                @else if(basicForm.get('paymentRating')?.touched && basicForm.get('paymentRating')?.errors?.['min'] ||
+                basicForm.get('paymentRating')?.errors?.['max']){
+                <p class="error">Enter rating between 0 to 10.</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Transit Days*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" #transitDays type="text" formControlName="transitDays" maxlength="5" (input)="limitDays($event)"
+                (blur)="trimInput('transitDays')" (keydown.enter)="focusNext(balance)">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('transitDays')?.touched && basicForm.get('transitDays')?.invalid){
+                <p class="error">Transit Days is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Balance*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="text" #balance formControlName="balance" maxlength="50" (blur)="trimInput('balance')"
+                (keydown.enter)="focusNext(overDuebalance)" (input)="limitnum($event,'balance')">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('balance')?.touched && basicForm.get('balance')?.errors?.['required']){
+                <p class="error">Balance is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>OverDue balance*</label>
+            <input class="border border-gray-300 p-2 rounded-sm" type="ṭext" #overDuebalance formControlName="overDuebalance" max="50" (input)="limitnum($event,'overDuebalance')"
+                (blur)="trimInput('overDuebalance')" maxlength="50" (keydown.enter)="focusNext(remarks)">
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('overDuebalance')?.touched && basicForm.get('overDuebalance')?.invalid){
+                <p class="error">OverDue balance is required</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <label>Remarks*</label>
+            <textarea class="border border-gray-300 p-2 rounded-sm w-full" name="text" #remarks id="remarks" formControlName="remarks" max="250"
+                (blur)="trimInput('remarks')" (keydown.enter)="focus('save', $event)" cols="2" rows="5"></textarea>
+            <div class="text-red-500 text-xs h-0">
+                @if(basicForm.get('remarks')?.touched && basicForm.get('remarks')?.invalid){
+                <p class="error">Remarks is required</p>
+                }
+            </div>
+        </div>
+    </form>
+    </div>
+    <app-common-buttons [disableSave]="basicForm.invalid" [newCustomer]="false" [disableNext]="!isSaved" [commonBtns]="true" [showBack]="true" (action)="onHandleAction($event)"></app-common-buttons>
+@if(isLoading()){
+<app-spinner></app-spinner>
+}

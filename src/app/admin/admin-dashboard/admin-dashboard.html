@@ -1,0 +1,18 @@
+<div class="mainHear">
+    <div class="adminDrawer" [class.open]="adminSidebar">
+        <div class="arrowBtn" (click)="openDrawer()">
+            {{adminSidebar ? '<' : '>' }} </div>
+                <div class="adminDrawer-content">
+                    <div class="sideImg">
+                        <mat-icon matSuffix (click)="goTo('adminList')">dashboard</mat-icon>
+                        <img src="https://i.postimg.cc/QCTb8LxB/signal-alt-2.png" alt="" height="20px" width="20px"
+                            (click)="goTo('adminWorkFlow')">
+                        <img src="https://i.postimg.cc/D0ZcGkz0/stats.png" alt="" height="20px" width="20px"
+                            (click)="goTo('permissions')">
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="content">
+        <router-outlet></router-outlet>
+    </div>

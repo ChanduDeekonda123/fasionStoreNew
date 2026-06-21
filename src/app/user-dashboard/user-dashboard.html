@@ -1,0 +1,41 @@
+<div class="mainHear">
+    <div class="adminDrawer" [class.open]="adminSidebar()">
+        <div class="arrowBtn" (click)="openDrawer()">
+            {{adminSidebar() ? '<' : '>' }} </div>
+                <div class="adminDrawer-content">
+                    <div class="sideImg">
+                        <mat-icon matSuffix (click)="openDropDown2()">list-alt-add</mat-icon>
+                        <mat-icon matSuffix (click)="openDropDown()">dashboard</mat-icon>
+                        @if(showDropDown()){
+                        <div
+                            class="absolute left-full top-30 ml-0 bg-white border border-gray-400 rounded shadow-lg px-2 py-2 w-60 z-50" (click)="openMaster()">
+                            <div class="space-y-2 max-h-60 overflow-y-auto">
+                                @for(option of list(); track option){
+                                <div class="cursor-pointer px-3 py-0 rounded hover:bg-gray-100 flex justify-between">
+                                    <span>{{option.label}}</span>
+                                    <span><mat-icon matSuffix>arrow_right</mat-icon></span>
+                                </div>
+                                }
+                            </div>
+                        </div>
+                        }
+                        @if(openMasterList()){
+                            <div
+                            class="absolute left-full top-30 ml-60 bg-white border border-gray-600 rounded shadow-lg px-2 py-2 w-60 z-50">
+                            <div class="space-y-2 max-h-60 overflow-y-auto">
+                                @for(option of masterList(); track option){
+                                <div class="cursor-pointer px-3 py-1 rounded hover:bg-gray-100 flex justify-between" (click)="goTo(option.link)">
+                                    <span >{{option.label}}</span>
+                                </div>
+                                }
+                            </div>
+                        </div>
+                        }
+                        <!-- <mat-icon matSuffix (click)="openDropDown2()">list-alt-add</mat-icon> -->
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="content">
+        <router-outlet></router-outlet>
+    </div>

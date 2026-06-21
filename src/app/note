@@ -1,0 +1,160 @@
+----------------------------Day 1----------------------------
+
+Customer List navigation:
+From Customer List / Edit Customer / Add Customer, clicking Customer List navigates directly to User List
+Removed space between User List and Draft tabs
+Moved Show / Hide Columns option to the right side
+Added popup with reason field when user changes state from Approved and sends for approval
+Removed Send for Approval and Back buttons
+In Basic Component:
+If Sales Rating = 0, disabled Payment Rating
+Removed star mark
+When Active / Inactive checkbox is selected, show textarea for reason
+Added component names on top of the form
+Mock Data & Access Control
+Implemented role-based access using API keys:
+readonly, save, edit, delete, approval
+Readonly:
+Only Approved tab visible
+View-only mode
+Create button disabled
+Save = true:
+Save button enabled in all steps
+Create button enabled in edit mode
+pending tab disabled
+Edit = true:
+Edit option enabled ,clear button disabled,pending tab disabled
+Delete = true:
+Delete option enabled
+Approval = true:
+Only Pending tab accessible
+Added guards based on user access
+
+---
+
+## --------------Day 2------------
+
+API Integration
+Integrated getser API to fetch all users
+Integrated updateUserAccess API to update user access
+Integrated getUserAccess API to fetch access and patch popup checkboxes
+Access-Based UI
+Tabs displayed based on user permissions
+If user has only Approval access:
+Only Pending tab enabled
+Other tabs disabled
+User cannot edit or access other views
+Fixes
+In Admin access popup:
+Clicking label now checks/unchecks checkbox correctly
+In View mode:
+Displayed “View Customer” at the top
+
+## ----------------Day 3---------------
+
+Fixed issue where clicking a specific user showed incorrect user ID
+Ensured updates apply to the selected user only
+When user enters Save mode, disabled Save button to prevent duplicate actions
+Verified API calls for seller list and count with correct userId and approval status
+
+## ---------------Day 4--------------------
+
+when user click label of checkbox then checkbox will true
+apis calls one after one
+if user come with view at top show view customer
+combined both first name and last name make it as full name
+
+## ----------------day 5-------------
+
+fixing admin popup--bug
+approval true then disabled the pending checkbox --bug
+Description:
+Runtime error due to accessing approval property on undefined permissions object
+Details:
+Permissions data was undefined during initial render, causing a TypeError. Fixed using optional chaining and safe boolean handling.
+if readonly then disabled the checkbox
+if userlist convert date format--2026-02-05T17:29:33.365Z to 05-02-2026
+if user in save true then enable create btn and if edit + save then save will enable and more only edit disable save
+if approval is true then only enable pending
+
+## --------------------day 6----------------------------
+
+fixing admin checkbox if user not select any of checkbox then show a alert
+if edit then clear must disabled
+when i am disabling checkbox in user login its applying in admin component beacuse if i am using a common table
+
+##-----------------------day 7---------------------------------
+understanding the project flow
+add a logout button in admin panel
+##-----------------------day 8------------------------------
+adding view approval workflow buttons
+when button click then open side bar with a table
+in view approval workflow table add a comment popup
+when admin changes permissions show pervious changes on bottom of table (all history)
+when admin page load then show pervious changes
+short changes based on date of changes
+#---------------day 9---------------------------
+add a table in side bar when user click on view approval workflow buttons then show it
+add fields in table level,name,date,status,remarks
+in status user have originator,approved,pending,skipped,returned,rejected,no action each status have a different color
+add a remarks popup
+create a side drawer in that three icons
+in admin workflow component add a table here user can add there workflow
+#-----------------day 10------------------------
+add validations and make sure use mock data ,dropdowns for specific inputs
+Apply angular material For current forms and understood the angler meterial
+in admin work flow when user click on a record it will patch to form
+#-----------------day 11----------------------------
+when user in edit mode then show edit workflow if add mode add workflow
+create a admin master list if user save then row will update on master list
+if he comes with edit show as edit workflow are view workflow when view mode
+admin comes with view mode hide delete ,add,save,clear,submit
+#----------------day 12------------------------------
+when user open masterlist focus on draft button
+user save their detail show in draft
+#--------day 13 ------------------------------------
+Task 1
+If canSave is selected, then edit must already be selected.
+If not, show an alert.
+Task 2
+If approval is selected, automatically disable canDelete.
+Task 3
+If all permissions (edit, canSave, canDelete) are unchecked, automatically enable readonly.
+Task 4
+Do not allow selecting approval and readonly at the same time.
+Task 5 (Little Harder)
+If user selects edit, automatically select canSave too.
+Task 6 (More Logic Practice)
+If canDelete is selected, at least one of these must also be selected:
+edit
+approval
+#--------------------day 14---------------------
+adminMasterList-------completed
+adminWorkFlow---------completed
+permissions-----------completed
+#------------------------day 15------------
+generalForm --------------completed
+basicForm ----------------completed
+addressForm --------------completed
+commonTable --------------completed
+userList -----------------completed
+#-----------------------day 16-----
+working on dropdown with signals used computed signals
+#-----------------------day 17--------
+make sure tabs are in userlist remove in commontable
+53499/---
+code ,description,remarks,status, add ,cancel button
+region
+take a user.config file write all option like array of objects
+reduce the code in common dropdown
+
+
+
+
+
+
+
+
+
+
+

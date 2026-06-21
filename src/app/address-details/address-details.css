@@ -1,0 +1,32 @@
+:host ::ng-deep .generalBtns .back-btn {
+  position: absolute;
+  left: 50px;
+  padding: 0;
+  background: none;
+  color: black !important;
+  background: none !important;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 30px;
+}
+:host ::ng-deep .forms {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: none;
+  /* padding: 40px; */
+  border-radius: 10px;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  /* margin-left: 200px; */
+}
+:host ::ng-deep .tableContainer{
+  margin: 40px 0px 5px 40px;
+    display: flex;
+    flex-direction: column;
+    width: 96%;
+}

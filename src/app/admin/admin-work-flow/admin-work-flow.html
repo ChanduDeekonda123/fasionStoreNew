@@ -1,0 +1,130 @@
+<div class="customer">
+    <h3><span class="customerList" (click)="openList()">WorkFlow Master List </span> / <span class="editAdd">
+        {{mode ==='edit' ? 'Edit Customer': 'Add Customer'}}</span></h3>
+</div>
+<div class="adminTable">
+    <app-common-table mode="adminWorkFlow" (onAdd)="openForm()" [rows]="tableData()" [columns]="adminColumns()"
+        (rowDbClick)="editWorkFlow($event)"></app-common-table>
+</div>
+@if(openWorkFlow()){
+<div class="drawer">
+    <div class="drawer-content">
+        <button class="closeBtn" (click)="closeForm()">✕</button>
+        <div class="tableContainer">
+            <form [formGroup]="adminWorkForm" class="forms">
+                <mat-form-field appearance="outline">
+                    <mat-label>Unit</mat-label>
+                    <input #adminUnit matInput autofocus formControlName="unit" [matAutocomplete]="unitAuto" (keydown.enter)="focusNext(adminDoc)">
+                    <mat-icon matSuffix>assignment</mat-icon>
+                    <mat-autocomplete #unitAuto="matAutocomplete">
+                        @for(option of unitAutos;track option){
+                        <mat-option [value]="option">{{option}}</mat-option>
+                        }
+                    </mat-autocomplete>
+                    @if(adminWorkForm.get('unit')?.touched && adminWorkForm.get('unit')?.invalid){
+                    <mat-error>Please select a valid unit</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Doc</mat-label>
+                    <input #adminDoc matInput formControlName="doc" [matAutocomplete]="docAuto" (keydown.enter)="focusNext(adminLevel)">
+                    <mat-icon matSuffix>assignment</mat-icon>
+                    <mat-autocomplete #docAuto="matAutocomplete">
+                        @for (option of options; track option) {
+                        <mat-option [value]="option">{{option}}</mat-option>
+                        }
+                    </mat-autocomplete>
+                    @if(adminWorkForm.get('doc')?.touched && adminWorkForm.get('doc')?.invalid){
+                    <mat-error>Please select a valid document</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Level</mat-label>
+                    <input #adminLevel matInput formControlName="level" [matAutocomplete]="levelAuto" (keydown.enter)="focusNext(adminAssigned)">
+                    <mat-icon matSuffix>assignment</mat-icon>
+                    <mat-autocomplete #levelAuto="matAutocomplete">
+                        @for (levelAuto of levelAutos; track levelAuto) {
+                        <mat-option [value]="levelAuto">{{levelAuto}}</mat-option>
+                        }
+                    </mat-autocomplete>
+                    @if(adminWorkForm.get('level')?.touched && adminWorkForm.get('level')?.invalid){
+                    <mat-error>Please select a valid level</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Assigned To User</mat-label>
+                    <input #adminAssigned matInput formControlName="assignedToUser" [matAutocomplete]="assignedAuto" (keydown.enter)="focusNext(adminMaxValue)">
+                    <mat-icon matSuffix>keyboard_arrow_down
+                    </mat-icon>
+                    <mat-autocomplete #assignedAuto="matAutocomplete">
+                        @for (assignedAuto of assignedAutos; track assignedAuto) {
+                        <mat-option [value]="assignedAuto">{{assignedAuto}}</mat-option>
+                        }
+                    </mat-autocomplete>
+                    @if(adminWorkForm.get('level')?.touched && adminWorkForm.get('level')?.invalid){
+                    <mat-error>Please select a valid level</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Max Value</mat-label>
+                    <input #adminMaxValue type="number" matInput formControlName="maxValue" (keydown.enter)="focusNext(adminMinValue)">
+                    @if(adminWorkForm.get('maxValue')?.touched && adminWorkForm.get('maxValue')?.invalid){
+                    <mat-error>Enter a valid number</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Min Value</mat-label>
+                    <input #adminMinValue type="number" matInput formControlName="minValue" (keydown.enter)="focusNext(adminValueBased)">
+                    @if(adminWorkForm.get('minValue')?.touched && adminWorkForm.get('minValue')?.invalid){
+                    <mat-error>Enter a valid number</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Value Based</mat-label>
+                    <input #adminValueBased matInput formControlName="valueBased" [matAutocomplete]="valueBased" (keydown.enter)="focusNext(adminMailTo)">
+                    <mat-icon matSuffix>keyboard_arrow_down
+                    </mat-icon>
+                    <mat-autocomplete #valueBased="matAutocomplete">
+                        @for (valueBased of valueBaseds; track valueBased) {
+                        <mat-option [value]="valueBased">{{valueBased}}</mat-option>
+                        }
+                    </mat-autocomplete>
+                    @if(adminWorkForm.get('valueBased')?.touched && adminWorkForm.get('valueBased')?.invalid){
+                    <mat-error>Please select a valid value</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Email</mat-label>
+                    <input #adminMailTo type="text" matInput formControlName="mailTo" (keydown.enter)="focusNext(remarks)">
+                    <mat-icon matSuffix>attach_email</mat-icon>
+                    @if(adminWorkForm.get('mailTo')?.touched && adminWorkForm.get('mailTo')?.errors?.['required']){
+                    <mat-error>Mail is required</mat-error>
+                    }@else if(adminWorkForm.get('mailTo')?.touched && adminWorkForm.get('mailTo')?.errors?.['email']){
+                    <mat-error>Please enter a vaild mail</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Remarks</mat-label>
+                    <textarea type="text" #remarks matInput formControlName="remarks"></textarea>
+                </mat-form-field>
+                <div class="isActiveField">
+                    <mat-label>Status*</mat-label>
+                    <div class="checkbox-row">
+                        <input type="checkbox" #status class="toggle" formControlName="status">
+                        <span>{{adminWorkForm.get('status')?.value ? 'Active' : 'Inactive'}}</span>
+                    </div>
+                </div>
+            </form>
+            <div class="addItems">
+                <button matButton="filled" #add (click)="addItem()">{{isEditMode() ? 'Update' :'Add'}}</button>
+                <button matButton="filled" #clear (click)="clearForm()">Clear</button>
+            </div>
+        </div>
+    </div>
+</div>
+}
+<div class="generalBtns">
+    <button matButton="filled">Clear</button>
+    <button matButton="filled" [disabled]="isSaveDiabled" (click)=saveAdmin()>Save</button>
+    <button matButton="filled" [disabled]="isSumbitDisabled" (click)="submitWorkflow()">Submit</button>
+</div>

@@ -1,0 +1,28 @@
+.FinalContainerTable {
+  width: 95%;
+  padding-bottom: 30px;
+}
+:host ::ng-deep .columns {
+  display: none;
+}
+:host ::ng-deep .formField input {
+  border: none;
+}
+:host ::ng-deep .generalBtns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 100px 0px;
+}
+:host ::ng-deep .generalBtns .back-btn {
+  position: absolute;
+  left: 50px;
+  padding: 0px;
+  background: none;
+  color: black !important;
+  background: none !important;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 40px;
+}

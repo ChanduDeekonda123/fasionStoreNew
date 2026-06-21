@@ -1,0 +1,125 @@
+<app-common-buttons [newCustomer]="true" [mode]="mode"></app-common-buttons>
+<div class="px-4 mt-4">
+    <div class="flex justify-between center px-4 pb-2">
+        <h2 class="text-base">General Form</h2>
+        @if(!isViewMode){
+        <button class="px-4 p-1 cursor-pointer bg-primary text-white shadow rounded-md"
+            (click)="navigateTo('general')">Edit</button>
+        }
+    </div>
+    <hr class="border border-gray-300 mb-3 mt-0">
+    <div class="m-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-2 px-2  ">
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Business Partner*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.businessPartner || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Business Partner Code*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.businessPartnerCode || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Actual partner*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.actualPartner || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">City*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.city || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">State*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.state || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Country*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.country || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Pin code*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.pincode || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Currency*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.currency || ''}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Website*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.generalDetails?.website || ''}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="flex justify-between center px-4 pb-2 mt-8">
+        <h2>Basic Form</h2>
+        @if(!isViewMode){
+        <button class="px-4 p-1 cursor-pointer bg-primary text-white shadow rounded-md" (click)="navigateTo('basic')">Edit</button>
+        }
+    </div>
+    <hr class="border border-gray-300 mb-3 mt-0">
+    <div class="m-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 px-2">
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Store Name*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.storeName}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">GST Number*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.gstNumber}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Brand Name*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.brandName}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Sales Rating (0–10)*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.salesRating}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Payment Rating (0-10)*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.paymentRating}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Transit Days*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.transitDays}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Balance*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.balance}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">OverDue balance*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.overDuebalance}}</p>
+            </div>
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left">
+                <label class="text-xs text-black">Remarks*</label>
+                <p class="px-2 py-2 text-lg font-bold">{{sellerDetails?.basicDetails?.remarks}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="flex justify-between center px-4 pb-2 mt-8">
+        <h2>Address Form</h2>
+        @if(!isViewMode){
+        <button class="px-4 p-1 cursor-pointer bg-primary text-white shadow rounded-md" (click)="navigateTo('address')">Edit</button>
+        }
+    </div>
+    <hr class="border border-gray-300 mb-3 mt-0">
+    <div class="FinalContainerTable">
+        <app-common-table mode="confirm" [columns]="addressColumn()"
+            [rows]="addressDetails() || [] "></app-common-table>
+    </div>
+    <div class="flex justify-between center px-4 pb-2">
+        <h2>Bank Form</h2>
+        @if(!isViewMode){
+        <button class="px-4 p-1 cursor-pointer bg-primary text-white shadow rounded-md" (click)="navigateTo('bank')">Edit</button>
+        }
+    </div>
+    <hr class="border border-gray-300 mb-3 mt-0">
+    <div class="FinalContainerTable">
+        <app-common-table mode="confirm" [columns]="bankColumn()" [rows]="bankDetails() || []"></app-common-table>
+    </div>
+    <hr class="border border-gray-300 mb-3 mt-0">
+</div>
+<app-common-buttons [showBack]="true" [approvel]="true" [mode]="mode" [confirmation]="confirmation" [commonBtns]="false"
+    (action)="handaleBtns($event)"></app-common-buttons>
+@if(isLoading){
+<app-spinner></app-spinner>
+}

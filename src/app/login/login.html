@@ -1,0 +1,370 @@
+<div class="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-100 to-gray-200 px-8 sm:px-6 md:px-8">
+    <div class="w-full max-w-[95%] sm:max-w-md md:max-w-lg lg:max-w-md bg-white shadow-xl rounded-2xl p-6 sm:p-8">
+        <form [formGroup]="loginForm" novalidate class="space-y-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-center text-gray-800">Login Form</h1>
+            <div class="relative pb-5">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <input type="email" #emailInput formControlName="u_email" placeholder="Enter email"
+                    (keydown.enter)="focusPassword(password)"
+                    class="w-full px-3 py-2 border border-gray-300 mb-1 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition duration-200" />
+                <div class="absolute left-1 bottom-0 text-red-500 text-xs h-5">
+                    @if(loginForm.get('u_email')?.touched ){
+                    @if(loginForm.get('u_email')?.errors?.['required']){
+                    <p>Email is Required</p>
+                    }
+                    @if(loginForm.get('u_email')?.errors?.['email']){
+                    <p>Please enter a valid email</p>
+                    }
+                    }
+                </div>
+            </div>
+            <div class="relative pb-5">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <input type="password" #password formControlName="u_password" placeholder="Password"
+                    (keydown.enter)="focus($event)"
+                    class="w-full px-3 py-2 border border-gray-300 mb-1 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition duration-200" />
+                <div class="absolute left-1 bottom-0 text-red-500 text-xs h-5">
+                    @if(loginForm.get('u_password')?.touched) {
+                    @if(loginForm.get('u_password')?.errors?.['required']){
+                    <p>Password is required</p>
+                    }
+                    @else if (loginForm.get('u_password')?.errors?.['minlength']){
+                    <p>Password must be at least 6 characters</p>
+                    }
+                    }
+                </div>
+            </div>
+            <button type="button" #login (click)="loginUser()" [disabled]="loginForm.invalid"
+                class="w-full mt-4 bg-sky-800 text-white py-3.5 rounded-lg font-medium hover:bg-sky-700 transition duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed cursor-pointer">
+                Submit
+            </button>
+        </form>
+    </div>
+</div>
+@if(isLoading()){
+    <app-spinner></app-spinner>
+}
+<!--
+<div class="w-full bg-white shadow rounded-lg p-4">
+
+    @if(showBack){
+    <div class="mb-3">
+        <button
+            class="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-lg"
+            type="button"
+            (click)="Back()">
+            ←
+        </button>
+    </div>
+    }
+
+    <div class="flex flex-col gap-3">
+
+        <div class="flex justify-between items-center flex-wrap gap-2">
+
+            @if(showTabs){
+            <div class="flex items-center gap-2 flex-wrap">
+
+                <button
+                    class="px-3 py-1 rounded border"
+                    [ngClass]="currentTab === 0 ? 'bg-blue-500 text-white' : 'bg-gray-100'"
+                    (click)="canClickTab(0) && onTabChanges(0)">
+                    Draft ({{ recordCounts?.draft || 0 }})
+                </button>
+
+                @if(mode === 'userList'){
+                <button
+                    class="px-3 py-1 rounded border"
+                    [ngClass]="currentTab === 1 ? 'bg-blue-500 text-white' : 'bg-gray-100'"
+                    (click)="canClickTab(1) && onTabChanges(1)">
+                    Pending ({{ recordCounts?.pending || 0 }})
+                </button>
+                }
+
+                @if(mode === 'userList'){
+                <button
+                    class="px-3 py-1 rounded border"
+                    [ngClass]="currentTab === 2 ? 'bg-blue-500 text-white' : 'bg-gray-100'"
+                    (click)="canClickTab(2) && onTabChanges(2)">
+                    Approved ({{ recordCounts?.approved || 0 }})
+                </button>
+                }
+
+                @if(mode === 'userList'){
+                <button
+                    class="px-3 py-1 rounded border"
+                    [ngClass]="currentTab === 3 ? 'bg-blue-500 text-white' : 'bg-gray-100'"
+                    (click)="canClickTab(3) && onTabChanges(3)">
+                    Rejected ({{ recordCounts?.rejected || 0 }})
+                </button>
+                }
+
+                @if(mode === 'adminMasterList'){
+                <button
+                    class="px-3 py-1 rounded border"
+                    [ngClass]="currentTab === 4 ? 'bg-blue-500 text-white' : 'bg-gray-100'"
+                    (click)="canClickTab(4) && onTabChanges(4)">
+                    All ({{ recordCounts?.all || 0 }})
+                </button>
+                }
+
+                @if(showSearch){
+                <input
+                    type="text"
+                    class="border px-3 py-1 rounded ml-3 focus:outline-none focus:ring"
+                    [(ngModel)]="searchText"
+                    placeholder="Search...">
+                }
+            </div>
+
+            <button
+                class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
+                (click)="openPopup()">
+                Show / Hide Columns
+            </button>
+
+            }
+
+        </div>
+
+        @if(showPopup){
+        <div class="absolute bg-white border rounded shadow-lg p-4 w-64 z-50">
+
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+                @for(field of columns; track field.field){
+                <label class="flex items-center gap-2 text-sm">
+                    <input
+                        type="checkbox"
+                        class="accent-blue-500"
+                        [checked]="tempSelectedFields[field.field]"
+                        (change)="tempSelectedFields[field.field] = !tempSelectedFields[field.field]" />
+                    {{ field.header }}
+                </label>
+                }
+            </div>
+
+            <div class="flex justify-end gap-2 mt-3">
+                <button
+                    class="px-3 py-1 bg-blue-500 text-white rounded"
+                    (click)="applyFields()">
+                    Apply
+                </button>
+                <button
+                    class="px-3 py-1 bg-gray-300 rounded"
+                    (click)="closePopup()">
+                    Cancel
+                </button>
+            </div>
+
+        </div>
+        }
+
+    </div>
+
+    @if(showDropDown){
+    <div class="mt-3">
+        <app-common-drop-down></app-common-drop-down>
+    </div>
+    }
+
+    <div class="overflow-x-auto mt-4">
+
+        <table class="min-w-full border border-gray-200">
+
+            <thead class="bg-gray-100">
+                <tr>
+
+                    @if(showCheckBox){
+                    <th class="p-2 border">
+                        <input
+                            type="checkbox"
+                            class="accent-blue-500"
+                            [(ngModel)]="isSelectAll"
+                            (change)="toggleSelectAll()">
+                    </th>
+                    }
+
+                    <th class="p-2 border">#</th>
+
+                    @for(field of columns; track field.field){
+                    @if(visibleFields[field.field]){
+                    <th class="p-2 border text-left">
+                        {{ field.header }}
+                    </th>
+                    }
+                    }
+
+                    @if(showStatus){
+                    <th class="p-2 border">Status</th>
+                    }
+
+                    @if(showActions){
+                    <th class="p-2 border">Actions</th>
+                    }
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if(filteredRows.length > 0){
+
+                @for(row of filteredRows; let i = $index; track $index){
+
+                <tr
+                    class="hover:bg-gray-50 cursor-pointer"
+                    (dblclick)="onRowDoubleClick(row,i)">
+
+                    @if(showCheckBox){
+                    <td class="p-2 border text-center">
+                        <input
+                            type="checkbox"
+                            class="accent-blue-500"
+                            [(ngModel)]="row.isSelected"
+                            (change)="toggleSelectRow(row)">
+                    </td>
+                    }
+
+                    <td class="p-2 border">{{ i + 1 }}</td>
+
+                    @for(field of columns; track field.field){
+                    @if(visibleFields[field.field]){
+                    <td class="p-2 border">
+                        @if(field.type === 'boolean'){
+                        {{row[field.field] ? 'Yes' : 'No'}}
+                        }@else{
+                        {{row[field.field] || '-' }}
+                        }
+                    </td>
+                    }
+                    }
+
+                    @if(showStatus){
+                    <td class="p-2 border">
+                        <span
+                            class="px-2 py-1 rounded text-xs"
+                            [ngClass]="row.status ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
+                            {{ row.status ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                    }
+
+                    @if (showToggle) {
+                    <td class="p-2 border relative">
+
+                        <button
+                            class="text-xl px-2"
+                            (click)="selectRow(row, i); $event.stopPropagation()">
+                            ⋮
+                        </button>
+
+                        @if (openMenuIndex === i){
+                        <div class="absolute right-0 bg-white border rounded shadow-md w-40 z-50">
+
+                            @if(showBtns){
+                            @for (btn of actionbtns; track btn.text){
+                            <button
+                                class="block w-full text-left px-3 py-2 hover:bg-gray-100"
+                                (click)="action(btn.text, row); openMenuIndex = null">
+                                {{ btn.text }}
+                            </button>
+                            }
+
+                            @if(mode === 'admin'){
+                            <button
+                                class="block w-full text-left px-3 py-2 hover:bg-gray-100"
+                                (click)="adminAction(row,i)">
+                                Permission
+                            </button>
+                            }
+                            }
+
+                        </div>
+                        }
+
+                    </td>
+                    }
+
+                </tr>
+
+                }
+
+                } @else {
+
+                <tr>
+                    <td
+                        [attr.colspan]="getColSpan()"
+                        class="text-center p-4 text-gray-500">
+                        No Records Found
+                    </td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if(showFooter || showAdd){
+
+    <div class="flex justify-between items-center mt-4 flex-wrap gap-2">
+
+        @if(showAdd){
+        <button
+            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+            (click)="openForm()">
+            Add
+        </button>
+        }
+
+        <div class="flex items-center gap-2">
+
+            @if(showFooter && (allowedActions.includes('Active') || allowedActions.includes('Inactive'))){
+
+            <select
+                class="border px-2 py-1 rounded"
+                [(ngModel)]="selectedStatus">
+
+                @if(allowedActions.includes('Active')){
+                <option value="Active">Active</option>
+                }
+
+                @if(allowedActions.includes('Inactive')){
+                <option value="Inactive">Inactive</option>
+                }
+
+            </select>
+
+            <button
+                class="px-3 py-1 bg-blue-500 text-white rounded"
+                (click)="openPopupForApprovel()">
+                Apply
+            </button>
+
+            }
+
+            @if(showDelete && allowedActions.includes('Delete')){
+            <button
+                class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                (click)="deleteSelected()">
+                Delete
+            </button>
+            }
+
+            @if(showPermissions){
+            <button
+                class="px-3 py-1 bg-purple-500 text-white rounded hover:bg-purple-600"
+                (click)="addPermissions()">
+                Add Permission
+            </button>
+            }
+
+        </div>
+
+    </div>
+
+    }
+
+</div> -->

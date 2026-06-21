@@ -1,0 +1,88 @@
+<div class="flex flex-col gap-3 items-center sm:flex-row sm:justify-between sm:items-center w-full px-8 pt-4">
+    <h2 class="text-lg sm:text-xl text-black-500 text-bold">Customer List</h2>
+    <div class="flex flex-row justify-center gap-3 ">
+        <button class="px-2 py-1 text-[10px] sm:text-xs lg:text-sm bg-primary text-white shadow rounded-md sm:px-4 lg:px-8 sm:py-2 cursor-pointer" [disabled]="saveDisabled()" (click)="createNew()">Create Customer</button><span
+            class="logout">
+            <button class="px-2 py-1 text-[10px] sm:text-xs lg:text-sm bg-primary text-white shadow rounded-md sm:px-4 lg:px-8 sm:py-2 cursor-pointer" (click)="logOut()">LogOut</button></span>
+    </div>
+</div>
+<app-common-table [rows]="summaryRows()" [permissions]="permissions()" (tabChange)="onTabChange($event)"
+    [recordCounts]="recordCounts()" [columns]="myColumns()" mode="userList" [actionbtns]="actionbtns()"
+    [currentTab]="currentTab()" (emitAction)="handleAction($event)" (sendForApprove)="emitedDialogData($event)"
+    (rowDbClick)="emitRow($event)" [commonUserList]="true" [dropDownValues]="userListDropDowns">
+</app-common-table>
+@if(isLoading()){
+<app-spinner></app-spinner>
+}
+@if(showViewWorkFlow()){
+<div class="drawer">
+    <div class="drawer-content">
+        <div class="topHeader">
+            <h3>View Approval Workflow</h3>
+            <button class="closeBtn" (click)="closeForm()">✕</button>
+        </div>
+        <hr>
+        <div class="scrollWrapperTable">
+            <table class="permissionDetailTable">
+                <thead>
+                    <tr>
+                        @for(field of permissionsHeaders; track field.field){
+                        <th [style.width]="field.width">
+                            {{field.header}}
+                        </th>
+                        }
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(row of permissionsRows(); track row){
+                    <tr>
+                        @for(field of permissionsHeaders;track field.field){
+                        <td>
+                            {{row[field.field]}}
+                        </td>
+                        }
+                        <td>
+                            <span class="statusBadge" [style.background]="getStatusColor(row.status)">
+                                {{ row.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <img src="https://i.postimg.cc/Y2zGpLqr/note.png" class="remarksImage" alt="" srcset=""
+                                height="18px" width="18px" (click)="openDilog()">
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="statusField">
+            @for(field of statusColor;track field){
+            <div class="statusItem">
+                <span class="colorBox" [style.background]="field.color"></span>
+                <span class="statusText">{{field.header}}</span>
+            </div>
+            }
+        </div>
+    </div>
+    @if(openRemarksPopup()){
+    <div class="popup-overlay">
+        <div class="popup">
+            <div class="formFields">
+                <label>Reason</label>
+                <textarea cols="3" rows="4" [(ngModel)]="reason" placeholder="Enter reason for status change">
+            </textarea>
+            </div>
+            <div class="popup-action">
+                <button (click)="cancel()">Cancel</button>
+                <button (click)="submit()">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+}
+<!-- <app-common-drop-down></app-common-drop-down> -->

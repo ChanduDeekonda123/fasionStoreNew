@@ -1,0 +1,258 @@
+<div class="max-w-370 mx-auto rounded-lg shadow-xl bg-white px-3 pb-3">
+    <!-- @if(showBack){
+    <div class="finalBtns">
+        <button class="back-btn" type="button" (click)="Back()">&#8592;</button>
+    </div>
+    } -->
+    <div class="w-full bg-white rounded-b-lg mt-4 pt-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            @if(showTabs){
+            <div class="flex flex-row justify-center md:justify-center gap-2 w-full md:w-auto">
+                <button class="tab" [class.active]="currentTab === 0" (click)="canClickTab(0) && onTabChanges(0)"
+                    [class.disabled]="!canClickTab(0)">
+                    Draft ({{ recordCounts?.draft || 0 }})
+                </button>
+                @if(mode === 'userList'){
+                <button class="tab" [class.active]="currentTab === 1" (click)="canClickTab(1) && onTabChanges(1)"
+                    [class.disabled]="!canClickTab(1)">
+                    Pending ({{ recordCounts?.pending || 0 }})
+                </button>
+                }
+                @if(mode === 'userList'){
+                <button class="tab" [class.active]="currentTab === 2" (click)="canClickTab(2) && onTabChanges(2)"
+                    [class.disabled]="!canClickTab(2)">
+                    Approved ({{ recordCounts?.approved || 0 }})
+                </button>
+                }
+                @if(mode === 'userList'){
+                <button class="tab" [class.active]="currentTab === 3" (click)="canClickTab(3) && onTabChanges(3)"
+                    [class.disabled]="!canClickTab(3)">
+                    Rejected ({{ recordCounts?.rejected || 0 }})
+                </button>
+                }
+                @if(mode === 'commonMaster'){
+                <button class="tab" [class.active]="currentTab === 5" (click)="canClickTab(5) && onTabChanges(5)">
+                    Assigned to Me ({{0}})
+                </button>
+                }
+                @if(mode === 'commonMaster'){
+                <button class="tab" [class.active]="currentTab === 6" (click)="canClickTab(6) && onTabChanges(6)">
+                    Assigned to Others ({{0}})
+                </button>
+                }
+                @if(mode === 'adminMasterList' || mode === 'commonMaster'){
+                <button class="tab" [class.active]="currentTab === 4" (click)="canClickTab(4) && onTabChanges(4)"
+                    [class.disabled]="!canClickTab(4)">
+                    All ({{ recordCounts?.all || 0 }})
+                </button>
+                }
+            </div>
+            }
+            <div class="flex flex-row pb-2 items-center justify-center md:justify-end gap-2 w-full md:w-auto">
+                @if(showSearch){
+                <input type="text"
+                    class="border border-gray-400 px-3 h-10 rounded-lg w-full mb-2 sm:mb-0 max-w-sm text-sm sm:block"
+                    [(ngModel)]="searchText" placeholder="Search...">
+                <div class="flex items-center gap-3 relative">
+                    <button class="cursor-pointer whitespace-nowrap text-xs sm:text-sm mb-4 sm:mb-0"
+                        (click)="openPopup()">
+                        Show / Hide columns
+                    </button>
+                    @if(showPopup){
+                    <div
+                        class="absolute right-0 top-full mt-2 bg-white border border-gray-300 rounded shadow-lg p-4 w-64 z-50">
+                        <div class="space-y-2 max-h-60 overflow-y-auto">
+                            @for(field of columns; track field.field){
+                            <label class="flex items-center gap-2 text-sm">
+                                <input type="checkbox" class="toggle" [checked]="tempSelectedFields[field.field]"
+                                    (change)="tempSelectedFields[field.field] = !tempSelectedFields[field.field]" />
+                                {{ field.header }}
+                            </label>
+                            }
+                        </div>
+                        <div class="flex justify-end gap-2 mt-3">
+                            <button class="px-3 py-2 bg-primary cursor-pointer text-white rounded-lg"
+                                (click)="applyFields()">
+                                Apply
+                            </button>
+                            <button class="px-3 py-2 bg-gray-400 text-white cursor-pointer rounded-lg"
+                                (click)="closePopup()">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    @if(showTabs || showSearch){
+    <hr class="border border-gray-300 mb-3 mt-0">
+    }
+    @if(showDropDown){
+    <app-common-drop-down [dropDownValues]="dropDownValues" [showCommonFilters]="commonUserList"></app-common-drop-down>
+    }
+    <div class="overflow-x-auto overflow-y-auto my-4 h-90 border border-gray-200 rounded">
+        <table class="min-w-max table-auto">
+            <thead
+                class="bg-primary text-white border-gray-400 shadow-sm sticky top-0 text-left h-12 sm:max-w-md md:max-w-lg lg:max-w-md">
+                <tr>
+                    @if(showCheckBox){
+                    <th class="min-w-14 text-center whitespace-nowrap">
+                        <input type="checkbox" [disabled]="disabledApprovalOrDelete()" class="toggle"
+                            [(ngModel)]="isSelectAll" (change)="toggleSelectAll()">
+                    </th>
+                    }
+                    <th class="p-2 min-w-8 text-center whitespace-nowrap">#</th>
+                    @for(field of columns; track field.field){
+                    @if(visibleFields[field.field]){
+                    <th class="p-2" [style.width]="field.width">{{ field.header }}</th>
+                    }
+                    }
+                    @if(showStatus){
+                    <th class="p-2 min-w-30 whitespace-nowrap text-center">Status</th>
+                    }
+                    @if(showActions){
+                    <th class="p-2 min-w-30 text-center whitespace-nowrap">Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody class="text-left">
+                @if(filteredRows.length > 0){
+                @for(row of filteredRows; let i = $index; track $index){
+                <tr (dblclick)="onRowDoubleClick(row,i)"
+                    class="hover:bg-gray-50 cursor-pointer border-b-2 border-gray-200">
+                    @if(showCheckBox){
+                    <td class="p-2 text-center">
+                        <input type="checkbox" [disabled]="disabledApprovalOrDelete()" class="toggle"
+                            [(ngModel)]="row.isSelected" (change)="toggleSelectRow(row)">
+                    </td>
+                    }
+                    <td class="p-2">{{ i + 1 }}</td>
+                    @for(field of columns; track field.field){
+                    @if(visibleFields[field.field]){
+                    <td class="p-2">
+                        @if(field.type === 'boolean'){
+                        {{row[field.field] ? 'yes' : 'No'}}
+                        }@else {
+                        {{row[field.field] || '-' }}
+                        }
+                    </td>
+                    }
+                    }
+                    @if(showStatus){
+                    <td class="text-center">
+                        <span
+                            [ngClass]="row.status ? 'bg-second block w-full px-3 py-3 text-center hover:bg-primary hover: text-white' : 'bg-error block w-full px-3 py-3 text-center hover:bg-error2 hover: text-white'">
+                            {{ row.status ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                    }
+                    @if (showToggle) {
+                    <td class="relative text-center px-2 py-2">
+                        <div>
+                            <button class="cursor-pointer border-0 text-lg " type="button"
+                                (click)="selectRow(row, i); $event.stopPropagation()">
+                                ⋮
+                            </button>
+                            @if (openMenuIndex === i) {
+                            <div class="absolute left-1/2 top-full -translate-x-1/2 mt-2 flex flex-col bg-white border border-gray-200
+                            shadow-lg rounded-md z-40 min-w-25" (click)="$event.stopPropagation()">
+                                @if(showBtns){
+                                @for (btn of actionbtns; track btn.text) {
+                                <button type="button"
+                                    class="cursor-pointer px-2 py-2 rounded max-w-sm text-center bg-primary border-none mb-1 text-white"
+                                    (click)="action(btn.text, row); openMenuIndex = null">
+                                    {{ btn.text }}
+                                </button>
+                                }
+                                @if(mode === 'admin'){
+                                <button type="button"
+                                    class="cursor-pointer px-2 py-2 rounded w-full max-w-sm text-center bg-primary border-none text-white"
+                                    (click)="adminAction(row,i)">Permission</button>
+                                }
+                                }
+                            </div>
+                            }
+                        </div>
+                    </td>
+                    }
+                </tr>
+                }
+                } @else {
+                <tr>
+                    <td [attr.colspan]="getColSpan()" class="text-center py-6 text-gray-500">
+                        No Records Found
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if(showFooter || showAdd){
+    <div class="flex items-center justify-between bg-gray-300 rounded-sm border border-gray-200 w-full px-2 py-3 ">
+        <div class="flex items-center gap-3">
+            @if(showAdd){
+            <button class="px-6 py-2 cursor-pointer bg-primary text-white shadow rounded-md" (click)="openForm()">
+                Add
+            </button>
+            }
+            @if(showFooter && (allowedActions.includes('Active') || allowedActions.includes('Inactive'))){
+            <select [(ngModel)]="selectedStatus" class="border rounded px-2 py-2">
+                @if(allowedActions.includes('Active')){
+                <option value="Active">Active</option>
+                }
+                @if(allowedActions.includes('Inactive')){
+                <option value="Inactive">Inactive</option>
+                }
+            </select>
+            <button class="px-6 py-2 cursor-pointer bg-primary text-white shadow rounded-md"
+                (click)="openPopupForApprovel()">
+                Apply
+            </button>
+            }
+        </div>
+        <div class="flex gap-3">
+            @if(showDelete && allowedActions.includes('Delete')){
+            <button class="px-6 py-2 cursor-pointer bg-primary text-white shadow rounded-md" (click)="deleteSelected()">
+                Delete
+            </button>
+            }
+            @if(showPermissions){
+            <button class="px-6 py-2 cursor-pointer bg-primary text-white shadow rounded-md" (click)="addPermissions()">
+                Add Permission
+            </button>
+            }
+        </div>
+    </div>
+    }
+</div>
+@if(showStatusPopup){
+<div class="popup-overlay">
+    <div class="popup">
+        @if(userListPopUp){
+        <div class="formFields">
+            <label>Inactive Date*</label>
+            <input type="date" [(ngModel)]="inActiveDate" [min]="minInactiveDate">
+        </div>
+        <div class="formFields">
+            <label>Reason</label>
+            <textarea cols="3" rows="4" [(ngModel)]="reason" placeholder="Enter reason for status change">
+            </textarea>
+        </div>
+        <div class="popup-action">
+            <button (click)="cancelStatusChange()">Cancel</button>
+            <button (click)="sendForApprovel()">
+                Send For Approval
+            </button>
+        </div>
+        }
+    </div>
+</div>
+}
+@if(isLoading){
+<app-spinner></app-spinner>
+}
+<!-- <div class="bg-red-300 sm:bg-blue-500 md:bg-green-500 lg:bg-yellow-500 text-black p-4">
+</div> -->

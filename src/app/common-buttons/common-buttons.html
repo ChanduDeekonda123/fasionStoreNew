@@ -1,0 +1,32 @@
+@if(newCustomer){
+    <!-- <div class="text-lg"></div> -->
+<div class="text-xs px-4 pt-4 pb-2 sm:text-sm lg:text-xl">
+    <h3><span class="text-text cursor-pointer" (click)="goToList()">Customer List </span> / <span class="text-black cursor-pointer">{{mode === 'edit'
+            ? 'Edit Customer': mode === 'view' ? 'View Customer' : 'Add Customer'}}</span></h3>
+</div>
+} @else {
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
+    @if(showBack && !(confirmation && mode === 'view')){
+    <button type="button" class="text-4xl cursor-pointer sm:absolute sm:left-10" (click)="emit('back')">&#8592;</button>
+    }
+    @if(commonBtns){
+    <div class="flex flex-row flex-wrap justify-center gap-4">
+        <button class="px-6 p-2 cursor-pointer bg-primary text-white shadow rounded-md" (click)="emit('clear')">
+            Clear
+        </button>
+        <button class="px-6 p-2 cursor-pointer bg-primary text-white shadow rounded-md" #saveBtn (click)="emit('save')"
+            [disabled]="isSaveDisabled()">
+            Save
+        </button>
+        <button class="px-6 p-2 cursor-pointer bg-primary text-white shadow rounded-md" #nextBtn
+            [disabled]="disableNext" (click)="emit('next')">
+            Next
+        </button>
+    </div>
+    }
+    @if(approvel && !(confirmation && mode === 'view')){
+    <button class="px-2 text-xs p-2 my-10 sm:text-base sm:px-4 lg:px-6 lg:text-base cursor-pointer bg-primary text-white shadow rounded-md" (click)="emit('approvel')">Send For
+        Approvel</button>
+    }
+</div>
+}
